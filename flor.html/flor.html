@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Para Ti 🌸</title>
+    <title>Un Ramo Especial 🌹</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@300;400;600&display=swap');
+
         * {
             margin: 0;
             padding: 0;
@@ -13,358 +15,544 @@
 
         body {
             min-height: 100vh;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 50%, #cbd5e1 100%);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            font-family: 'Georgia', serif;
+            font-family: 'Inter', sans-serif;
         }
 
-        .container {
+        .scene {
             position: relative;
             width: 100%;
-            max-width: 600px;
-            height: 80vh;
+            max-width: 900px;
+            height: 95vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: flex-end;
-            padding-bottom: 50px;
+            padding-bottom: 30px;
         }
 
-        .message {
-            text-align: center;
-            color: #fff;
-            z-index: 10;
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 1.5s ease;
-            margin-bottom: 30px;
-        }
-
-        .message.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            background: linear-gradient(45deg, #ff6b9d, #c44569, #f8b500);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 10px;
-            text-shadow: 0 0 30px rgba(255, 107, 157, 0.5);
-        }
-
-        p {
-            font-size: 1.2rem;
-            color: #e0e0e0;
-            font-style: italic;
-            max-width: 400px;
-            line-height: 1.6;
-        }
-
-        .flower-container {
+        /* Contenedor del ramo */
+        .bouquet-container {
             position: relative;
-            width: 300px;
-            height: 400px;
+            width: 500px;
+            height: 600px;
             display: flex;
             align-items: flex-end;
             justify-content: center;
         }
 
-        /* Tallo */
-        .stem {
-            width: 8px;
-            height: 0;
-            background: linear-gradient(to top, #2d5a27, #4a7c59);
+        /* Tallos agrupados */
+        .stems-bundle {
             position: absolute;
             bottom: 0;
             left: 50%;
+            transform: translateX(-50%) scaleY(0);
+            width: 120px;
+            height: 250px;
+            transform-origin: bottom;
+            transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .stems-bundle.show {
+            transform: translateX(-50%) scaleY(1);
+        }
+
+        .stem {
+            position: absolute;
+            bottom: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to top, #365314, #4d7c0f, #65a30d);
+            border-radius: 2px;
+            transform-origin: bottom;
+        }
+
+        /* Múltiples tallos en abanico */
+        .stem:nth-child(1) { left: 20%; transform: rotate(-25deg); height: 90%; }
+        .stem:nth-child(2) { left: 30%; transform: rotate(-15deg); height: 95%; }
+        .stem:nth-child(3) { left: 40%; transform: rotate(-8deg); height: 98%; }
+        .stem:nth-child(4) { left: 50%; transform: translateX(-50%) rotate(0deg); height: 100%; }
+        .stem:nth-child(5) { left: 60%; transform: rotate(8deg); height: 98%; }
+        .stem:nth-child(6) { left: 70%; transform: rotate(15deg); height: 95%; }
+        .stem:nth-child(7) { left: 80%; transform: rotate(25deg); height: 90%; }
+        .stem:nth-child(8) { left: 35%; transform: rotate(-20deg); height: 85%; }
+        .stem:nth-child(9) { left: 65%; transform: rotate(20deg); height: 85%; }
+        .stem:nth-child(10) { left: 45%; transform: rotate(-5deg); height: 92%; }
+        .stem:nth-child(11) { left: 55%; transform: rotate(5deg); height: 92%; }
+
+        /* Hojas verdes */
+        .foliage {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
             transform: translateX(-50%);
-            border-radius: 4px;
-            transition: height 2s ease-out;
-            box-shadow: 0 0 10px rgba(74, 124, 89, 0.3);
-        }
-
-        .stem.grow {
+            width: 350px;
             height: 200px;
+            pointer-events: none;
         }
 
-        /* Hojas */
         .leaf {
             position: absolute;
-            width: 40px;
-            height: 20px;
-            background: linear-gradient(45deg, #2d5a27, #4a7c59);
-            border-radius: 0 50% 0 50%;
+            width: 50px;
+            height: 30px;
+            background: linear-gradient(135deg, #15803d, #16a34a, #22c55e);
+            border-radius: 0 100% 0 100%;
             opacity: 0;
-            transform: scale(0) rotate(-45deg);
-            transition: all 0.8s ease;
-            box-shadow: 0 0 10px rgba(74, 124, 89, 0.3);
-        }
-
-        .leaf.left {
-            left: calc(50% - 25px);
-            top: 60%;
-            transform-origin: right center;
-        }
-
-        .leaf.right {
-            right: calc(50% - 25px);
-            top: 50%;
-            transform: scale(0) rotate(135deg);
-            transform-origin: left center;
-            border-radius: 50% 0 50% 0;
+            transform: scale(0);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
 
         .leaf.show {
             opacity: 1;
-            transform: scale(1) rotate(-45deg);
+            transform: scale(1) rotate(var(--rot));
         }
 
-        .leaf.right.show {
-            transform: scale(1) rotate(135deg);
-        }
+        /* Posiciones de hojas en capas */
+        .leaf:nth-child(1) { bottom: 20px; left: 10%; --rot: -30deg; }
+        .leaf:nth-child(2) { bottom: 40px; left: 5%; --rot: -45deg; }
+        .leaf:nth-child(3) { bottom: 60px; left: 0%; --rot: -60deg; }
+        .leaf:nth-child(4) { bottom: 20px; right: 10%; --rot: 150deg; }
+        .leaf:nth-child(5) { bottom: 40px; right: 5%; --rot: 165deg; }
+        .leaf:nth-child(6) { bottom: 60px; right: 0%; --rot: 180deg; }
+        .leaf:nth-child(7) { bottom: 80px; left: 15%; --rot: -20deg; }
+        .leaf:nth-child(8) { bottom: 80px; right: 15%; --rot: 140deg; }
+        .leaf:nth-child(9) { bottom: 100px; left: 25%; --rot: -10deg; }
+        .leaf:nth-child(10) { bottom: 100px; right: 25%; --rot: 130deg; }
 
-        /* Flor */
-        .flower {
+        /* Rosas - distribución densa tipo domo */
+        .roses-cluster {
             position: absolute;
             bottom: 200px;
             left: 50%;
-            transform: translateX(-50%) scale(0);
-            width: 120px;
-            height: 120px;
-            transition: transform 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform: translateX(-50%);
+            width: 450px;
+            height: 350px;
         }
 
-        .flower.bloom {
-            transform: translateX(-50%) scale(1);
-        }
-
-        .petal {
+        .rose {
             position: absolute;
-            width: 50px;
-            height: 80px;
-            background: linear-gradient(to top, #c44569, #ff6b9d, #ffd3e1);
+            transform: scale(0) rotate(var(--start-rot));
+            transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .rose.bloom {
+            transform: scale(var(--scale)) rotate(0deg);
+        }
+
+        /* Capa inferior (más grande, atrás) */
+        .rose.layer-1 { --scale: 1.1; z-index: 1; }
+        /* Capa media */
+        .rose.layer-2 { --scale: 1; z-index: 2; }
+        /* Capa superior (más pequeña, adelante) */
+        .rose.layer-3 { --scale: 0.85; z-index: 3; }
+
+        /* Estructura de rosa con capas de pétalos */
+        .rose-inner {
+            position: relative;
+            width: 60px;
+            height: 60px;
+        }
+
+        /* Pétalos externos */
+        .petal-outer {
+            position: absolute;
+            width: 35px;
+            height: 55px;
+            background: linear-gradient(135deg, #f1f5f9 0%, #ffffff 50%, #f8fafc 100%);
             border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
             left: 50%;
             top: 50%;
             transform-origin: center bottom;
-            margin-left: -25px;
-            margin-top: -80px;
-            box-shadow: 0 0 20px rgba(255, 107, 157, 0.4);
-            animation: petal-glow 3s ease-in-out infinite;
+            margin-left: -17.5px;
+            margin-top: -55px;
+            box-shadow: 
+                0 2px 10px rgba(0,0,0,0.08),
+                inset 0 -5px 15px rgba(200, 210, 230, 0.2);
+            border: 1px solid rgba(255,255,255,0.9);
         }
 
-        .petal:nth-child(1) { transform: rotate(0deg) translateY(-10px); }
-        .petal:nth-child(2) { transform: rotate(72deg) translateY(-10px); }
-        .petal:nth-child(3) { transform: rotate(144deg) translateY(-10px); }
-        .petal:nth-child(4) { transform: rotate(216deg) translateY(-10px); }
-        .petal:nth-child(5) { transform: rotate(288deg) translateY(-10px); }
+        .petal-outer:nth-child(1) { transform: rotate(0deg); }
+        .petal-outer:nth-child(2) { transform: rotate(45deg); }
+        .petal-outer:nth-child(3) { transform: rotate(90deg); }
+        .petal-outer:nth-child(4) { transform: rotate(135deg); }
+        .petal-outer:nth-child(5) { transform: rotate(180deg); }
+        .petal-outer:nth-child(6) { transform: rotate(225deg); }
+        .petal-outer:nth-child(7) { transform: rotate(270deg); }
+        .petal-outer:nth-child(8) { transform: rotate(315deg); }
 
-        .center {
+        /* Pétalos medios */
+        .petal-mid {
             position: absolute;
-            width: 40px;
+            width: 25px;
             height: 40px;
-            background: radial-gradient(circle, #ffd700, #ff8c00);
+            background: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 50%, #ffffff 100%);
+            border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+            left: 50%;
+            top: 50%;
+            transform-origin: center bottom;
+            margin-left: -12.5px;
+            margin-top: -40px;
+        }
+
+        .petal-mid:nth-child(9) { transform: rotate(22deg) translateY(-5px); }
+        .petal-mid:nth-child(10) { transform: rotate(67deg) translateY(-5px); }
+        .petal-mid:nth-child(11) { transform: rotate(112deg) translateY(-5px); }
+        .petal-mid:nth-child(12) { transform: rotate(157deg) translateY(-5px); }
+        .petal-mid:nth-child(13) { transform: rotate(202deg) translateY(-5px); }
+        .petal-mid:nth-child(14) { transform: rotate(247deg) translateY(-5px); }
+        .petal-mid:nth-child(15) { transform: rotate(292deg) translateY(-5px); }
+        .petal-mid:nth-child(16) { transform: rotate(337deg) translateY(-5px); }
+
+        /* Centro de la rosa */
+        .rose-center {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle at 30% 30%, #fef3c7, #fde68a, #fcd34d);
             border-radius: 50%;
             left: 50%;
             top: 50%;
             transform: translate(-50%, -50%);
-            box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+            box-shadow: 0 0 15px rgba(252, 211, 77, 0.4);
             z-index: 10;
-            animation: pulse 2s ease-in-out infinite;
         }
 
-        @keyframes petal-glow {
-            0%, 100% { filter: brightness(1); }
-            50% { filter: brightness(1.2); }
+        /* Posiciones específicas para crear el domo denso */
+        /* Fila inferior (capa 1) */
+        .rose.pos-1 { bottom: 0; left: 15%; --start-rot: -180deg; }
+        .rose.pos-2 { bottom: 0; left: 35%; --start-rot: 180deg; }
+        .rose.pos-3 { bottom: 0; left: 55%; --start-rot: -180deg; }
+        .rose.pos-4 { bottom: 0; left: 75%; --start-rot: 180deg; }
+        
+        /* Fila media inferior */
+        .rose.pos-5 { bottom: 50px; left: 5%; --start-rot: -150deg; }
+        .rose.pos-6 { bottom: 50px; left: 25%; --start-rot: 150deg; }
+        .rose.pos-7 { bottom: 50px; left: 45%; --start-rot: -150deg; }
+        .rose.pos-8 { bottom: 50px; left: 65%; --start-rot: 150deg; }
+        .rose.pos-9 { bottom: 50px; left: 85%; --start-rot: -150deg; }
+
+        /* Fila media */
+        .rose.pos-10 { bottom: 100px; left: 15%; --start-rot: 120deg; }
+        .rose.pos-11 { bottom: 100px; left: 35%; --start-rot: -120deg; }
+        .rose.pos-12 { bottom: 100px; left: 55%; --start-rot: 120deg; }
+        .rose.pos-13 { bottom: 100px; left: 75%; --start-rot: -120deg; }
+
+        /* Fila superior */
+        .rose.pos-14 { bottom: 150px; left: 25%; --start-rot: -90deg; }
+        .rose.pos-15 { bottom: 150px; left: 45%; --start-rot: 90deg; }
+        .rose.pos-16 { bottom: 150px; left: 65%; --start-rot: -90deg; }
+
+        /* Cima del domo */
+        .rose.pos-17 { bottom: 200px; left: 35%; --start-rot: 45deg; }
+        .rose.pos-18 { bottom: 200px; left: 55%; --start-rot: -45deg; }
+        .rose.pos-19 { bottom: 240px; left: 45%; --start-rot: 0deg; }
+
+        /* Cinta decorativa */
+        .ribbon {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            width: 100px;
+            height: 40px;
+            background: linear-gradient(135deg, #fecaca, #f87171);
+            border-radius: 20px;
+            z-index: 20;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
 
-        @keyframes pulse {
-            0%, 100% { transform: translate(-50%, -50%) scale(1); }
-            50% { transform: translate(-50%, -50%) scale(1.1); }
+        .ribbon::before,
+        .ribbon::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            background: linear-gradient(135deg, #fecaca, #f87171);
+            top: 20px;
+            border-radius: 0 0 50% 50%;
         }
 
-        /* Pétalos cayendo */
-        .falling-petal {
-            position: fixed;
-            width: 15px;
-            height: 25px;
-            background: linear-gradient(to bottom, #ff6b9d, #c44569);
-            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        .ribbon::before { left: -30px; transform: rotate(-20deg); }
+        .ribbon::after { right: -30px; transform: rotate(20deg); }
+
+        .ribbon.show {
+            transform: translateX(-50%) scale(1);
+        }
+
+        /* Mensaje */
+        .message-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 60px;
+            border-radius: 24px;
+            box-shadow: 
+                0 20px 60px rgba(0,0,0,0.1),
+                0 0 0 1px rgba(255,255,255,0.5) inset;
+            text-align: center;
+            z-index: 30;
+            opacity: 0;
+            transform: translateY(40px) scale(0.9);
+            transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+            max-width: 600px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .message-card.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #1e293b;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #fef08a 0%, #fde047 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 40%;
+            background-position: 0 85%;
+            padding: 0 8px;
+            color: #854d0e;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #64748b;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .emoji-row {
+            margin-top: 20px;
+            font-size: 2rem;
+            letter-spacing: 10px;
+        }
+
+        .emoji-bounce {
+            display: inline-block;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Botón */
+        .btn {
+            margin-top: 20px;
+            padding: 14px 35px;
+            background: linear-gradient(135deg, #1e293b, #334155);
+            border: none;
+            color: white;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            opacity: 0;
             pointer-events: none;
-            animation: fall linear infinite;
-            opacity: 0.8;
+            transform: translateY(20px);
         }
 
-        @keyframes fall {
-            to {
-                transform: translateY(100vh) rotate(360deg);
+        .btn.visible {
+            opacity: 1;
+            pointer-events: all;
+            transform: translateY(0);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(30, 41, 59, 0.3);
+        }
+
+        /* Pétalos flotando */
+        .floating-petal {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50% 0 50% 50%;
+            pointer-events: none;
+            animation: float 8s ease-in-out infinite;
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% {
+                transform: translateY(-10vh) rotate(720deg);
                 opacity: 0;
             }
         }
 
-        /* Estrellas de fondo */
-        .star {
-            position: fixed;
-            width: 2px;
-            height: 2px;
-            background: white;
-            border-radius: 50%;
-            animation: twinkle 3s infinite;
-        }
-
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.3; }
-            50% { opacity: 1; }
-        }
-
-        /* Botón para reiniciar */
-        .restart-btn {
-            margin-top: 20px;
-            padding: 12px 30px;
-            background: transparent;
-            border: 2px solid #ff6b9d;
-            color: #ff6b9d;
-            border-radius: 30px;
-            cursor: pointer;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .restart-btn.visible {
-            opacity: 1;
-            pointer-events: all;
-        }
-
-        .restart-btn:hover {
-            background: #ff6b9d;
-            color: white;
-            box-shadow: 0 0 20px rgba(255, 107, 157, 0.5);
-        }
-
         /* Responsive */
-        @media (max-width: 600px) {
-            h1 { font-size: 1.8rem; }
-            p { font-size: 1rem; }
-            .flower-container { width: 250px; height: 350px; }
-            .flower { width: 100px; height: 100px; }
-            .petal { width: 40px; height: 65px; margin-left: -20px; margin-top: -65px; }
-            .center { width: 30px; height: 30px; }
+        @media (max-width: 768px) {
+            .bouquet-container { width: 350px; height: 450px; }
+            .roses-cluster { width: 320px; height: 250px; bottom: 150px; }
+            .rose-inner { transform: scale(0.7); }
+            .message-card { padding: 25px 30px; margin: 0 20px 20px; }
+            h1 { font-size: 2.2rem; }
+            .subtitle { font-size: 1rem; }
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <div class="message" id="message">
-            <h1>Estás Floreciendo 🌸</h1>
-            <p>"Como esta flor que nace y crece con luz,<br>
-            tú floreces cada día más hermosa,<br>
-            llenando el mundo de color y vida."</p>
-        </div>
-
-        <div class="flower-container">
-            <div class="stem" id="stem"></div>
-            <div class="leaf left" id="leaf1"></div>
-            <div class="leaf right" id="leaf2"></div>
-            
-            <div class="flower" id="flower">
-                <div class="petal"></div>
-                <div class="petal"></div>
-                <div class="petal"></div>
-                <div class="petal"></div>
-                <div class="petal"></div>
-                <div class="center"></div>
+    <div class="scene">
+        <div class="bouquet-container">
+            <!-- Tallos -->
+            <div class="stems-bundle" id="stems">
+                <div class="stem"></div><div class="stem"></div><div class="stem"></div>
+                <div class="stem"></div><div class="stem"></div><div class="stem"></div>
+                <div class="stem"></div><div class="stem"></div><div class="stem"></div>
+                <div class="stem"></div><div class="stem"></div>
             </div>
+
+            <!-- Follaje -->
+            <div class="foliage" id="foliage">
+                <div class="leaf"></div><div class="leaf"></div><div class="leaf"></div>
+                <div class="leaf"></div><div class="leaf"></div><div class="leaf"></div>
+                <div class="leaf"></div><div class="leaf"></div><div class="leaf"></div>
+                <div class="leaf"></div>
+            </div>
+
+            <!-- Rosas en domo denso -->
+            <div class="roses-cluster" id="roses">
+                <!-- Capa 1: Base -->
+                <div class="rose layer-1 pos-1"><div class="rose-inner"><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="rose-center"></div></div></div>
+                <div class="rose layer-1 pos-2"><div class="rose-inner"><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="rose-center"></div></div></div>
+                <div class="rose layer-1 pos-3"><div class="rose-inner"><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="rose-center"></div></div></div>
+                <div class="rose layer-1 pos-4"><div class="rose-inner"><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="rose-center"></div></div></div>
+
+                <!-- Capa 2: Media -->
+                <div class="rose layer-2 pos-5"><div class="rose-inner"><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="rose-center"></div></div></div>
+                <div class="rose layer-2 pos-6"><div class="rose-inner"><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="rose-center"></div></div></div>
+                <div class="rose layer-2 pos-7"><div class="rose-inner"><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="rose-center"></div></div></div>
+                <div class="rose layer-2 pos-8"><div class="rose-inner"><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="rose-center"></div></div></div>
+                <div class="rose layer-2 pos-9"><div class="rose-inner"><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="rose-center"></div></div></div>
+                <div class="rose layer-2 pos-10"><div class="rose-inner"><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="rose-center"></div></div></div>
+                <div class="rose layer-2 pos-11"><div class="rose-inner"><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="rose-center"></div></div></div>
+                <div class="rose layer-2 pos-12"><div class="rose-inner"><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="rose-center"></div></div></div>
+                <div class="rose layer-2 pos-13"><div class="rose-inner"><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="rose-center"></div></div></div>
+
+                <!-- Capa 3: Superior -->
+                <div class="rose layer-3 pos-14"><div class="rose-inner"><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="rose-center"></div></div></div>
+                <div class="rose layer-3 pos-15"><div class="rose-inner"><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="rose-center"></div></div></div>
+                <div class="rose layer-3 pos-16"><div class="rose-inner"><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="rose-center"></div></div></div>
+                <div class="rose layer-3 pos-17"><div class="rose-inner"><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="rose-center"></div></div></div>
+                <div class="rose layer-3 pos-18"><div class="rose-inner"><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="rose-center"></div></div></div>
+                <div class="rose layer-3 pos-19"><div class="rose-inner"><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-outer"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="petal-mid"></div><div class="rose-center"></div></div></div>
+            </div>
+
+            <!-- Cinta -->
+            <div class="ribbon" id="ribbon"></div>
         </div>
 
-        <button class="restart-btn" id="restartBtn" onclick="startAnimation()">Ver de nuevo ✨</button>
+        <!-- Mensaje -->
+        <div class="message-card" id="message">
+            <h1>No es <span class="highlight">comida</span>...</h1>
+            <p class="subtitle">...pero puedo hacerte una página <span style="font-size: 1.5rem;">😄</span></p>
+            <div class="emoji-row">
+                <span class="emoji-bounce">🌹</span>
+                <span class="emoji-bounce" style="animation-delay: 0.1s;">💻</span>
+                <span class="emoji-bounce" style="animation-delay: 0.2s;">✨</span>
+                <span class="emoji-bounce" style="animation-delay: 0.3s;">🍕</span>
+                <span class="emoji-bounce" style="animation-delay: 0.4s;">❤️</span>
+            </div>
+            <button class="btn" id="btn" onclick="assembleBouquet()">Ver otra vez</button>
+        </div>
     </div>
 
     <script>
-        // Crear estrellas de fondo
-        function createStars() {
-            for (let i = 0; i < 50; i++) {
-                const star = document.createElement('div');
-                star.className = 'star';
-                star.style.left = Math.random() * 100 + '%';
-                star.style.top = Math.random() * 100 + '%';
-                star.style.animationDelay = Math.random() * 3 + 's';
-                document.body.appendChild(star);
-            }
-        }
-
-        // Crear pétalos cayendo
-        function createFallingPetals() {
+        // Crear pétalos flotantes
+        function createFloatingPetals() {
             setInterval(() => {
                 const petal = document.createElement('div');
-                petal.className = 'falling-petal';
+                petal.className = 'floating-petal';
                 petal.style.left = Math.random() * 100 + '%';
-                petal.style.top = '-30px';
-                petal.style.animationDuration = (Math.random() * 3 + 4) + 's';
-                petal.style.opacity = Math.random() * 0.5 + 0.3;
+                petal.style.animationDuration = (Math.random() * 4 + 6) + 's';
+                petal.style.animationDelay = Math.random() * 2 + 's';
                 document.body.appendChild(petal);
-
-                setTimeout(() => petal.remove(), 7000);
+                setTimeout(() => petal.remove(), 10000);
             }, 2000);
         }
 
-        // Animación principal
-        function startAnimation() {
-            const stem = document.getElementById('stem');
-            const leaf1 = document.getElementById('leaf1');
-            const leaf2 = document.getElementById('leaf2');
-            const flower = document.getElementById('flower');
+        // Animación de ensamblaje
+        function assembleBouquet() {
+            const stems = document.getElementById('stems');
+            const leaves = document.querySelectorAll('.leaf');
+            const roses = document.querySelectorAll('.rose');
+            const ribbon = document.getElementById('ribbon');
             const message = document.getElementById('message');
-            const restartBtn = document.getElementById('restartBtn');
+            const btn = document.getElementById('btn');
 
             // Reset
-            stem.classList.remove('grow');
-            leaf1.classList.remove('show');
-            leaf2.classList.remove('show');
-            flower.classList.remove('bloom');
+            stems.classList.remove('show');
+            leaves.forEach(l => l.classList.remove('show'));
+            roses.forEach(r => r.classList.remove('bloom'));
+            ribbon.classList.remove('show');
             message.classList.remove('visible');
-            restartBtn.classList.remove('visible');
+            btn.classList.remove('visible');
 
-            // Secuencia de animación
+            // Timeline de animación
+            setTimeout(() => stems.classList.add('show'), 300);
+            
+            // Hojas
             setTimeout(() => {
-                stem.classList.add('grow');
-            }, 500);
+                leaves.forEach((leaf, i) => {
+                    setTimeout(() => leaf.classList.add('show'), i * 80);
+                });
+            }, 1200);
+
+            // Rosas en capas (de abajo hacia arriba, de atrás hacia adelante)
+            const roseOrder = [
+                // Capa 1 (base, atrás)
+                '.pos-1', '.pos-2', '.pos-3', '.pos-4',
+                // Capa 2 (media)
+                '.pos-5', '.pos-6', '.pos-7', '.pos-8', '.pos-9',
+                '.pos-10', '.pos-11', '.pos-12', '.pos-13',
+                // Capa 3 (arriba, adelante)
+                '.pos-14', '.pos-15', '.pos-16', '.pos-17', '.pos-18', '.pos-19'
+            ];
 
             setTimeout(() => {
-                leaf1.classList.add('show');
+                roseOrder.forEach((selector, i) => {
+                    setTimeout(() => {
+                        const rose = document.querySelector(selector);
+                        if (rose) rose.classList.add('bloom');
+                    }, i * 100);
+                });
             }, 2000);
 
-            setTimeout(() => {
-                leaf2.classList.add('show');
-            }, 2500);
+            // Cinta
+            setTimeout(() => ribbon.classList.add('show'), 4500);
 
-            setTimeout(() => {
-                flower.classList.add('bloom');
-            }, 3000);
-
-            setTimeout(() => {
-                message.classList.add('visible');
-            }, 4500);
-
-            setTimeout(() => {
-                restartBtn.classList.add('visible');
-            }, 6000);
+            // Mensaje
+            setTimeout(() => message.classList.add('visible'), 5000);
+            setTimeout(() => btn.classList.add('visible'), 6200);
         }
 
-        // Inicializar
+        // Iniciar
         window.onload = () => {
-            createStars();
-            createFallingPetals();
-            startAnimation();
+            createFloatingPetals();
+            assembleBouquet();
         };
     </script>
 
