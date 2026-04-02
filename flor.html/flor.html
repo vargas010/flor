@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti 🌸</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-family: 'Georgia', serif;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 50px;
+        }
+
+        .message {
+            text-align: center;
+            color: #fff;
+            z-index: 10;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.5s ease;
+            margin-bottom: 30px;
+        }
+
+        .message.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #ff6b9d, #c44569, #f8b500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(255, 107, 157, 0.5);
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: #e0e0e0;
+            font-style: italic;
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        .flower-container {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        /* Tallo */
+        .stem {
+            width: 8px;
+            height: 0;
+            background: linear-gradient(to top, #2d5a27, #4a7c59);
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 4px;
+            transition: height 2s ease-out;
+            box-shadow: 0 0 10px rgba(74, 124, 89, 0.3);
+        }
+
+        .stem.grow {
+            height: 200px;
+        }
+
+        /* Hojas */
+        .leaf {
+            position: absolute;
+            width: 40px;
+            height: 20px;
+            background: linear-gradient(45deg, #2d5a27, #4a7c59);
+            border-radius: 0 50% 0 50%;
+            opacity: 0;
+            transform: scale(0) rotate(-45deg);
+            transition: all 0.8s ease;
+            box-shadow: 0 0 10px rgba(74, 124, 89, 0.3);
+        }
+
+        .leaf.left {
+            left: calc(50% - 25px);
+            top: 60%;
+            transform-origin: right center;
+        }
+
+        .leaf.right {
+            right: calc(50% - 25px);
+            top: 50%;
+            transform: scale(0) rotate(135deg);
+            transform-origin: left center;
+            border-radius: 50% 0 50% 0;
+        }
+
+        .leaf.show {
+            opacity: 1;
+            transform: scale(1) rotate(-45deg);
+        }
+
+        .leaf.right.show {
+            transform: scale(1) rotate(135deg);
+        }
+
+        /* Flor */
+        .flower {
+            position: absolute;
+            bottom: 200px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            width: 120px;
+            height: 120px;
+            transition: transform 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .flower.bloom {
+            transform: translateX(-50%) scale(1);
+        }
+
+        .petal {
+            position: absolute;
+            width: 50px;
+            height: 80px;
+            background: linear-gradient(to top, #c44569, #ff6b9d, #ffd3e1);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            left: 50%;
+            top: 50%;
+            transform-origin: center bottom;
+            margin-left: -25px;
+            margin-top: -80px;
+            box-shadow: 0 0 20px rgba(255, 107, 157, 0.4);
+            animation: petal-glow 3s ease-in-out infinite;
+        }
+
+        .petal:nth-child(1) { transform: rotate(0deg) translateY(-10px); }
+        .petal:nth-child(2) { transform: rotate(72deg) translateY(-10px); }
+        .petal:nth-child(3) { transform: rotate(144deg) translateY(-10px); }
+        .petal:nth-child(4) { transform: rotate(216deg) translateY(-10px); }
+        .petal:nth-child(5) { transform: rotate(288deg) translateY(-10px); }
+
+        .center {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, #ffd700, #ff8c00);
+            border-radius: 50%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+            z-index: 10;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes petal-glow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        /* Pétalos cayendo */
+        .falling-petal {
+            position: fixed;
+            width: 15px;
+            height: 25px;
+            background: linear-gradient(to bottom, #ff6b9d, #c44569);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            pointer-events: none;
+            animation: fall linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Estrellas de fondo */
+        .star {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Botón para reiniciar */
+        .restart-btn {
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid #ff6b9d;
+            color: #ff6b9d;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .restart-btn.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .restart-btn:hover {
+            background: #ff6b9d;
+            color: white;
+            box-shadow: 0 0 20px rgba(255, 107, 157, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            p { font-size: 1rem; }
+            .flower-container { width: 250px; height: 350px; }
+            .flower { width: 100px; height: 100px; }
+            .petal { width: 40px; height: 65px; margin-left: -20px; margin-top: -65px; }
+            .center { width: 30px; height: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="message" id="message">
+            <h1>Estás Floreciendo 🌸</h1>
+            <p>"Como esta flor que nace y crece con luz,<br>
+            tú floreces cada día más hermosa,<br>
+            llenando el mundo de color y vida."</p>
+        </div>
+
+        <div class="flower-container">
+            <div class="stem" id="stem"></div>
+            <div class="leaf left" id="leaf1"></div>
+            <div class="leaf right" id="leaf2"></div>
+            
+            <div class="flower" id="flower">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="center"></div>
+            </div>
+        </div>
+
+        <button class="restart-btn" id="restartBtn" onclick="startAnimation()">Ver de nuevo ✨</button>
+    </div>
+
+    <script>
+        // Crear estrellas de fondo
+        function createStars() {
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                document.body.appendChild(star);
+            }
+        }
+
+        // Crear pétalos cayendo
+        function createFallingPetals() {
+            setInterval(() => {
+                const petal = document.createElement('div');
+                petal.className = 'falling-petal';
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.top = '-30px';
+                petal.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                petal.style.opacity = Math.random() * 0.5 + 0.3;
+                document.body.appendChild(petal);
+
+                setTimeout(() => petal.remove(), 7000);
+            }, 2000);
+        }
+
+        // Animación principal
+        function startAnimation() {
+            const stem = document.getElementById('stem');
+            const leaf1 = document.getElementById('leaf1');
+            const leaf2 = document.getElementById('leaf2');
+            const flower = document.getElementById('flower');
+            const message = document.getElementById('message');
+            const restartBtn = document.getElementById('restartBtn');
+
+            // Reset
+            stem.classList.remove('grow');
+            leaf1.classList.remove('show');
+            leaf2.classList.remove('show');
+            flower.classList.remove('bloom');
+            message.classList.remove('visible');
+            restartBtn.classList.remove('visible');
+
+            // Secuencia de animación
+            setTimeout(() => {
+                stem.classList.add('grow');
+            }, 500);
+
+            setTimeout(() => {
+                leaf1.classList.add('show');
+            }, 2000);
+
+            setTimeout(() => {
+                leaf2.classList.add('show');
+            }, 2500);
+
+            setTimeout(() => {
+                flower.classList.add('bloom');
+            }, 3000);
+
+            setTimeout(() => {
+                message.classList.add('visible');
+            }, 4500);
+
+            setTimeout(() => {
+                restartBtn.classList.add('visible');
+            }, 6000);
+        }
+
+        // Inicializar
+        window.onload = () => {
+            createStars();
+            createFallingPetals();
+            startAnimation();
+        };
+    </script>
+
+</body>
+</html>
